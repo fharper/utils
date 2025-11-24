@@ -224,11 +224,12 @@ while [[ "$tooling" != *"EXIT"* ]] ; do
     )
     clearLastLine
 
-    # Any Files Submenu
+    # Any File Submenu
     if [[ "$tooling" == *"Any File"* ]] ; then
         gum format -- "What do you to do with the file?"
         action=$(gum choose --height=20 --cursor="" \
             "  ﹥ Get mime type" \
+            "  ﹥ Spaces to underscores" \
             "  ↵ Go back" \
         )
 
@@ -370,6 +371,21 @@ while [[ "$tooling" != *"EXIT"* ]] ; do
             local type=$(file --mime-type -b "$file")
 
             print "\nThe mime type is ${YELLOW}$type${NOFORMAT}\n"
+        else
+            error "No file selected."
+        fi
+
+    #
+    # Any File: Spaces to underscores
+    #
+    elif [[ "$tooling" == *"Any File"* && "$action" == *"Spaces to underscores"* ]] ; then
+        local file=$(getFile "file" "")
+
+        if [[ $file ]] ; then
+            local newfile=$(echo "$file" | tr ' ' '_')
+            mv "$file" "$newfile"
+
+            print "\nFile renamed to ${YELLOW}$newfile${NOFORMAT}\n"
         else
             error "No file selected."
         fi
